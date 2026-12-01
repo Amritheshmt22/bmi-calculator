@@ -1,0 +1,194 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1d3557 0%, #457b9d 100%);
+  padding: 20px;
+  color: #1d3557;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 420px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #5a6b7d;
+  font-size: 0.9rem;
+  margin: 6px 0 22px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 2px solid #d3dee8;
+  border-radius: 10px;
+  transition: border-color 0.15s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #457b9d;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+button {
+  flex: 1;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #1d3557;
+  color: #fff;
+  transition: background 0.15s, transform 0.05s;
+}
+
+button:hover { background: #16304f; }
+button:active { transform: scale(0.98); }
+
+button.ghost {
+  background: #eef3f7;
+  color: #1d3557;
+}
+
+button.ghost:hover { background: #e0e8ef; }
+
+.error {
+  margin-top: 14px;
+  color: #b3261e;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.result {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.bmi-value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+
+#bmi-number {
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+
+.bmi-unit {
+  font-size: 0.95rem;
+  color: #5a6b7d;
+  font-weight: 600;
+}
+
+.category {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 4px 0 16px;
+}
+
+.cat-under { color: #3d8bfd; }
+.cat-normal { color: #2b9348; }
+.cat-over { color: #e58e1a; }
+.cat-obese { color: #c1121f; }
+
+.gauge {
+  position: relative;
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  overflow: visible;
+  background: #eee;
+}
+
+.gauge-band { height: 100%; }
+.band-under { width: 14%; background: #3d8bfd; border-radius: 6px 0 0 6px; }
+.band-normal { width: 26%; background: #2b9348; }
+.band-over { width: 20%; background: #e58e1a; }
+.band-obese { width: 40%; background: #c1121f; border-radius: 0 6px 6px 0; }
+
+.gauge-marker {
+  position: absolute;
+  top: -5px;
+  width: 4px;
+  height: 22px;
+  background: #1d3557;
+  border-radius: 2px;
+  left: 0%;
+  transform: translateX(-50%);
+  transition: left 0.4s ease;
+}
+
+.gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: #5a6b7d;
+  margin-top: 6px;
+}
+
+.range {
+  margin-top: 16px;
+  font-size: 0.92rem;
+  color: #3d4a57;
+}
+
+.legend {
+  margin-top: 22px;
+  border-top: 1px solid #e4ebf1;
+  padding-top: 14px;
+  font-size: 0.78rem;
+  color: #5a6b7d;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.legend .note {
+  margin-top: 6px;
+  font-style: italic;
+}
+
+@media (max-width: 480px) {
+  .card { padding: 24px 20px; }
+  h1 { font-size: 1.35rem; }
+  #bmi-number { font-size: 2.2rem; }
+}
