@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>BMI Calculator</h1>
+    <p class="subtitle">Check your Body Mass Index and healthy weight range</p>
+
+    <form id="bmi-form" novalidate>
+      <div class="field">
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" inputmode="decimal" min="1" step="any" placeholder="e.g. 170" required>
+      </div>
+      <div class="field">
+        <label for="weight">Weight (kg)</label>
+        <input type="number" id="weight" inputmode="decimal" min="1" step="any" placeholder="e.g. 65" required>
+      </div>
+      <div class="actions">
+        <button type="submit" id="calc-btn">Calculate</button>
+        <button type="button" id="clear-btn" class="ghost">Clear</button>
+      </div>
+    </form>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <div class="bmi-value">
+        <span id="bmi-number">0.0</span>
+        <span class="bmi-unit">BMI</span>
+      </div>
+      <p id="bmi-category" class="category">-</p>
+
+      <div class="gauge" aria-hidden="true">
+        <div class="gauge-band band-under"></div>
+        <div class="gauge-band band-normal"></div>
+        <div class="gauge-band band-over"></div>
+        <div class="gauge-band band-obese"></div>
+        <div id="gauge-marker" class="gauge-marker"></div>
+      </div>
+      <div class="gauge-labels" aria-hidden="true">
+        <span>15</span><span>18.5</span><span>25</span><span>30</span><span>40</span>
+      </div>
+
+      <p id="healthy-range" class="range"></p>
+    </section>
+
+    <footer class="legend">
+      <p><strong>Categories:</strong> Underweight &lt; 18.5 · Normal 18.5-24.9 · Overweight 25-29.9 · Obese &ge; 30</p>
+      <p class="note">BMI is a screening measure, not a medical diagnosis.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
